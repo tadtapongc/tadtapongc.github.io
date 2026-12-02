@@ -13,6 +13,7 @@ Images in this folder are used by the homepage cards and social preview images. 
 - `rapidfoam-studio-card.webp` — homepage card
 - `rapidfoam-studio.webp` — source screenshot (archive, not displayed)
 - `rapidfoam-studio-og.jpg` — social preview image (1200×630)
+- `rapidfoam-validation-summary.png` — benchmark validation summary plot (1805×719), copied from RapidFOAM `benchmarks/validation_summary.png`
 
 ### FSAE / TSAE2027
 - `tsae-front-wing-complete-card.jpg` — homepage card, project page, and social preview (landscape crop of the completed front wing)

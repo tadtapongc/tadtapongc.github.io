@@ -82,11 +82,18 @@ What testing showed:
 - **One change at a time.** In nine runs on the same car, I changed one setting per run to see what really improved the boundary-layer cells. Only one change helped: it raised the share of the surface covered by the full boundary layer from 44% to 50% without hurting mesh quality. Getting coverage to at least 50% removed a 2–4% error in the predicted downforce. What remains is about 1.3% of variation between meshes.
 
 - **Comparing against real measurements.** I re-ran six well-known test cases and compared the results with reference data. The **Ahmed body**, a simple car-like block that researchers use to test simulations, was run at four rear-slope angles and compared with published wind-tunnel measurements.
-    - At 25°, the predicted drag was within **1.6%** of the measured value.
-    - The other three angles ran out of their 8-hour time limit before settling, and came out 10–17% too high. They don't count as passes yet. The 35° error matches a known weakness of this type of simulation when the airflow breaks away from the surface.
+    - At 25°, the simulation fully settled and the predicted drag was within **1.6%** of the measured value.
+    - At 0°, the drag came out 9% high, which is inside the allowed margin of 12%. But the run didn't fully settle: the drag had steadied, while the downforce kept wobbling by about 1%.
+    - At 12.5° and 35°, the drag came out 12% and 11% high, just outside the allowed margins of 12% and 10%, so they count as fails. These runs also didn't fully settle. Over-predicting drag like this is a known weakness of this type of simulation when the airflow breaks away from the surface.
     - A simple wing passed within its tolerance against classic textbook data, with lift about 7% and drag about 10% below the estimate.
     - A wing close to the ground passed as a sanity check, but there is no wind-tunnel data to compare it with.
+    - The mesh-quality check still flags small local problems in five of the six meshes, such as patchy boundary-layer cells on the Ahmed body's support stands. So these numbers are a solid starting point, not a final word.
 
 - **Checking the checker.** Re-reading the original papers showed the measurements did not include the stands that hold the model up. Comparing against our total, stands included, had made our drag look 9–11% worse than it was, so the comparison now uses the body alone. I also found that the mesh-quality rating marked every normal mesh "Bad". I recalibrated it on 48 real wing meshes so it now separates harmless features from cells that are actually broken.
+
+<figure>
+  <a href="../images/rapidfoam-validation-summary.png" target="_blank" rel="noopener"><img src="../images/rapidfoam-validation-summary.png" alt="Validation summary: left, Ahmed body drag at four slant angles, RapidFOAM versus published wind-tunnel data; right, two wing cases shown as a percentage of their reference values with acceptance bands" width="1805" height="719" loading="lazy" decoding="async"></a>
+  <figcaption>Validation summary from the latest benchmark run (click to enlarge). Left: drag on the Ahmed body at four rear-slope angles. The red dashed line is the published wind-tunnel data, green is RapidFOAM scored on the body alone, and blue includes the support stands. Right: the wing cases as a percentage of their reference value; the shaded boxes show the allowed margin. The ground-effect wing's reference is a sanity estimate, not a wind-tunnel measurement.</figcaption>
+</figure>
 
 RapidFOAM does not replace engineering judgement. Its first estimate of how thin the boundary-layer cells need to be can be 30–40% off on a real car, which is exactly why it measures what was actually achieved after every run and reports it next to the target. The 3D model still has to be clean and closed, and settings still need checking for each new case. RapidFOAM makes those limits visible and then gets out of the way: its output is standard OpenFOAM that any engineer can open, inspect, and run without it.
