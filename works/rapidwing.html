@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- ✏️ EDIT: Page Title and SEO Metadata -->
+  <title>Tadtapong Chuenchumsaeng — RapidWing</title>
+  <meta name="description" content="Automatically generates and tests race-car wing designs for the Rapidamente Formula Student team, built on top of RapidFOAM.">
+  <meta name="keywords" content="Tadtapong Chuenchumsaeng, Aero Optimization, Python &amp; OpenFOAM, Aerodynamic Design Optimization, Parametric CAD &amp; Bayesian Search, Chulalongkorn University">
+  <meta name="author" content="Tadtapong Chuenchumsaeng">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://tadtapongc.github.io/works/rapidwing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tadtapong Chuenchumsaeng">
+  <meta property="og:title" content="Tadtapong Chuenchumsaeng — RapidWing">
+  <meta property="og:description" content="Automatically generates and tests race-car wing designs for the Rapidamente Formula Student team, built on top of RapidFOAM.">
+  <meta property="og:url" content="https://tadtapongc.github.io/works/rapidwing.html">
+  <meta property="og:image" content="https://tadtapongc.github.io/images/og-card.jpg">
+  <meta property="og:image:alt" content="RapidWing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tadtapong Chuenchumsaeng — RapidWing">
+  <meta name="twitter:description" content="Automatically generates and tests race-car wing designs for the Rapidamente Formula Student team, built on top of RapidFOAM.">
+  <meta name="twitter:image" content="https://tadtapongc.github.io/images/og-card.jpg">
+  <meta name="twitter:image:alt" content="RapidWing">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ── HERO SECTION ────────────────────────────────────── -->
+    <section id="project-hero">
+      <div class="container">
+        <a href="../index.html" class="nav-back-link fade-in">← All work</a>
+        <!-- ✏️ EDIT: Category Tag and Title -->
+        <div class="project-header-tag fade-in">Aerodynamic Design Optimization · Parametric CAD &amp; Bayesian Search</div>
+        <h1 class="project-main-title fade-in">RapidWing</h1>
+
+        <!-- ✏️ EDIT: 1-Sentence High-Impact Subtitle -->
+        <p class="project-subtitle fade-in">
+          A tool that designs race-car wings automatically. It creates wing shapes, checks them against the competition rules, tests them in airflow simulations on the university supercomputer, and uses each result to choose the next design to try.
+        </p>
+
+        <!-- ✏️ EDIT: 4-Pillar Meta Grid -->
+        <div class="meta-grid fade-in">
+          <!-- AUTOMATED_META_START -->
+          <div class="meta-item">
+            <div class="meta-label">Role / Type</div>
+            <p>Lead Developer</p>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Timeline / Context</div>
+            <p>Rapidamente Formula Student, Chulalongkorn University (2026)</p>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Core Skills & Tools</div>
+            <p>Python, NumPy/SciPy, BoTorch, Optuna, OpenFOAM, SLURM, FastAPI, Three.js</p>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">GitHub Repo</div>
+            <p><a class="meta-link" href="https://github.com/tadtapongc/RapidWing" target="_blank" rel="noopener noreferrer">Visit Repo ↗</a></p>
+          </div>
+        <!-- AUTOMATED_META_END -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MAIN CONTENT SECTION ────────────────────────────── -->
+    <section>
+      <div class="container">
+
+        <h2 class="sr-only">Project details</h2>
+
+        <div class="markdown-body">
+          <!-- AUTOMATED_CONTENT_START -->
+<!-- Pillar 1: Background & Objective --><h3>1. The Problem</h3>
+<p>A Formula Student car&#39;s wings work like an aeroplane wing turned upside down. Instead of lifting the car, they push it into the ground, which gives the tyres more grip in corners. That push is called <strong>downforce</strong>. The price is <strong>drag</strong>, air resistance that slows the car on the straights.</p>
+<p>A rear wing is usually not one wing but three, stacked with small gaps between them. Each piece has its own angle, size, and position relative to the others, so even a simple design has eight or more settings that all affect each other. The competition rules also limit how big the wing can be and where it can sit, and the front wing has to stay clear of the tyres.</p>
+<p>Normally, an engineer changes one angle in a CAD program, runs a simulation, waits, compares, and repeats. That only covers a handful of the possible designs, and the small run-to-run variation in simulation results can be as large as the difference being measured. My first project, <a href="rapidfoam.html">RapidFOAM</a>, made running one simulation easy. RapidWing goes a step further: it lets the computer decide which wing designs are worth simulating.</p>
+<p>My goals were:</p>
+<ul>
+<li><strong>One description of the wing.</strong> A short settings file describes the wing shapes, the allowed ranges for each setting, and the rules. Every 3D file and every simulation is built from that one description.</li>
+<li><strong>Throw out bad designs before simulating them.</strong> Designs where pieces overlap, gaps are too narrow, or the wing breaks the rules should be rejected in a fraction of a second, not after an hour on the supercomputer.</li>
+<li><strong>Show the trade-off, not one answer.</strong> More downforce usually means more drag, and the best balance depends on the event. The result should be a set of best compromises, not a single &quot;best&quot; wing.</li>
+<li><strong>Survive interruptions.</strong> Long runs on a shared supercomputer get interrupted. A run must be able to pick up where it stopped without repeating work.</li>
+</ul>
+<!-- Pillar 2: Approach, Methodology & Execution --><h3>2. How It Works</h3>
+<ul>
+<li><p><strong>Building wing shapes from a few numbers.</strong> RapidWing starts from a library of proven wing cross-sections, called <strong>airfoils</strong>. It can bend, thicken, or slightly reshape them. It then places each piece behind the one in front with the exact gap and overlap requested: ask for a 12 mm gap and you get 12 mm. From these 2D cross-sections it builds the full 3D wing, including the side plates at each end.</p>
+</li>
+<li><p><strong>Clean 3D files for simulation and manufacturing.</strong> RapidWing writes one closed 3D surface file per part, then checks each file for holes and broken triangles before it goes to the simulation, because a single hole can ruin a simulation. It can also export smooth CAD files that open in SolidWorks, the design software engineers use. An automated test checks that the two kinds of file stay within 0.1 mm of each other.</p>
+</li>
+<li><p><strong>A quick rule check first.</strong> Before any simulation, every design is checked for overlapping pieces, gaps that are too narrow, parts too thin to build, and anything outside the space the rules allow. This takes about 15 milliseconds for the example rear wing and about 45 for the larger front wing, so bad designs are thrown out without wasting any supercomputer time.</p>
+</li>
+<li><p><strong>A smart search instead of trying everything.</strong> Simulating every possible wing would take far too long. RapidWing first tries a spread of designs across the whole range. It then uses <strong>Bayesian optimization</strong>, a method that builds a statistical model from the results so far and uses it to pick the next design most likely to improve the trade-off between downforce and drag. The model takes into account how noisy each result is, and it learns which kinds of design tend to make the simulation fail. A simpler search method runs on the supercomputer itself, where the heavier tools can&#39;t be installed.</p>
+</li>
+<li><p><strong>Fast first, then careful.</strong> Early simulations use a quicker, lower-detail setting so many designs can be tried. The most promising ones are then re-run at higher detail, and RapidWing checks whether the quick runs ranked the designs in the same order. It also tests the best wings in other situations: a rear wing with its adjustable flap opened for the straights (<strong>DRS</strong>), and a front wing when the car dips its nose under braking. A wing that only works in one situation gets caught.</p>
+</li>
+<li><p><strong>A fair comparison every time.</strong> Every design is simulated in the same-sized virtual wind tunnel, with the same starting cell size, so differences between results come from the wings and not from the simulation setup.</p>
+</li>
+<li><p><strong>Built for a busy shared supercomputer.</strong> RapidWing keeps several simulations running at once on the university cluster. It avoids older machines that can&#39;t run the software, automatically retries a job once when a machine fails, and when restarted, it reconnects to jobs that were still running or cleanly discards ones that were lost.</p>
+</li>
+<li><p><strong>A web app to see it all.</strong> A browser app, in the same style as RapidFOAM&#39;s, lets you build a wing visually with a live 3D preview, set up and launch runs on the supercomputer, and explore the results. Charts show the trade-off between downforce and drag and which settings matter most, and you can compare designs side by side. For every simulation it shows whether the result had settled, so an unreliable result is visible before anyone trusts it.</p>
+</li>
+</ul>
+<!-- Highlight Card / Insight --><blockquote>
+<h4>Key Takeaway</h4>
+<p>&quot;Most of the work in automatic design is not the search method itself. It&#39;s making every test a fair comparison, rejecting impossible designs before they waste computing time, measuring how reliable each result is, and making sure a two-day run survives a machine failure. A clever search fed with unfair or unreliable results will confidently pick the wrong wing.&quot;</p>
+</blockquote>
+<!-- Pillar 3: Results, Impact & Takeaways --><h3>3. Where It Stands</h3>
+<p>RapidWing is in active development for the <strong>Rapidamente Formula Student</strong> aero team. All the steps are connected: from the settings file to a checked design, 3D files, a simulation on the supercomputer, a score, and a final report. Example setups cover a three-piece rear wing with eight adjustable settings and a front wing that runs close to the ground. No optimized wing from it has been built or tested on the car yet.</p>
+<p>The final report ranks the best compromise designs for each Formula Student event. Skidpad, a tight circle, mostly rewards downforce. Endurance, a long race, gives much more weight to low drag. The top designs are exported as 3D files and SolidWorks CAD files.</p>
+<p>The simulations underneath come from RapidFOAM, which has been checked against published wind-tunnel measurements, including one test case within 1.6% of the measured drag. RapidWing itself has 62 automated tests covering the wing shapes, rule checks, resuming after interruptions, and the web app. They replace the slow simulations with stand-ins so they run quickly. Three of them need optional extra software and are skipped without it.</p>
+<p>RapidWing has clear limits. It only searches the range of designs a person sets up, the simulations have known weaknesses, and any design it suggests still needs a more detailed check and, eventually, testing on the real car. It doesn&#39;t replace engineering judgement. It points the team&#39;s limited supercomputer time and attention at the designs most worth building.</p>
+
+        <!-- AUTOMATED_CONTENT_END -->
+        </div>
+      </div>
+
+      <div class="project-divider" aria-hidden="true"></div>
+
+      <div class="container">
+        <!-- AUTOMATED_PAGER_START -->
+        <nav class="project-pager fade-in" aria-label="More projects">
+          
+          <a class="project-pager-item" href="rapidfoam.html" rel="prev">
+            <span class="project-pager-label">← Previous project</span>
+            <span class="project-pager-title">RapidFOAM</span>
+          </a>
+
+          <a class="project-pager-item project-pager-next" href="tsae2027.html" rel="next">
+            <span class="project-pager-label">Next project →</span>
+            <span class="project-pager-title">FSAE Aero Package Manufacturing</span>
+          </a>
+        </nav>
+        <!-- AUTOMATED_PAGER_END -->
+
+        <!-- Return Navigation -->
+        <div class="project-all-link-wrap fade-in">
+          <a class="project-all-link" href="../index.html">All work</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── SCRIPTS ─────────────────────────────────────────────── -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
