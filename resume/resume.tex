@@ -72,8 +72,8 @@ Coursework outside major: Statics, Differential Equations.
 \begin{itemize}
   \item Built a Python tool turning a 3D car model (STL) and a JSON config into a ready-to-run OpenFOAM simulation.
   \item Automates setup: the simulation grid with boundary layers (snappyHexMesh) and k-$\omega$ SST turbulence model.
-  \item Runs each case in parallel on the CU e-Science HTC-HPC Cluster, Chula's supercomputer (SLURM, MPI), stops it
-        once forces settle, and checks the result (checkMesh, surfaceCheck, y+, convergence).
+  \item Runs each case in parallel on the CU e-Science HTC-HPC Cluster (SLURM, MPI), automatically detects when it
+        has converged or is blowing up and stops it, then checks the result (checkMesh, surfaceCheck, y+).
   \item Compared with wind-tunnel data on the Ahmed body (a standard test car shape) at four rear-slant angles: the
         drag trend matches, but absolute drag reads 2--12\% high.
   \item Compared with textbook values on a 3D wing (NACA 0012): lift and drag about 7\% and 10\% low.
