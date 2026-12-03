@@ -101,6 +101,16 @@ test('pink accents use the shared bright token', () => {
   assert.match(css, /\.hero-availability::before\s*\{[^}]*background:\s*var\(--accent\)/s);
 });
 
+test('homepage cards display configured date periods and single-date fallbacks', () => {
+  const output = read('index.html');
+
+  assert.match(output, /<span>May 2026 — Present<\/span>/);
+  assert.match(output, /<span>Nov 2026 — Present<\/span>/);
+  assert.match(output, /<span>Jun 2026 — Dec 2026<\/span>/);
+  assert.match(output, /<span>Oct 2025<\/span>/);
+  assert.match(output, /<span>May 2024<\/span>/);
+});
+
 test('every referenced local image exists', () => {
   const pages = [
     'index.html',

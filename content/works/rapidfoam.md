@@ -3,6 +3,7 @@ title: RapidFOAM
 subtitle: A tool that turns a 3D model of a race-car part into a ready-to-run airflow simulation, sends it to the university supercomputer, and shows the results live in a web browser, so the team can test aerodynamic ideas without hand-editing simulation files.
 short_description: Automates airflow simulations for the Rapidamente Formula Student team, from a 3D model to supercomputer results in a browser.
 date: 2026-12
+period: May 2026 — Present
 category: technical
 card_tag: CFD Platform · OpenFOAM & Python
 header_tag: CFD Scientific Computing · OpenFOAM Automation & Tooling

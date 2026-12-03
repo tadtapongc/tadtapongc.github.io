@@ -860,8 +860,9 @@ footer .container {
 .project-footer {
   font-family: var(--mono);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.5rem 1.5rem;
   padding-top: 0;
   border-top: none;
   font-size: 0.78rem;

@@ -19,6 +19,7 @@ collections:
       - { label: "Subtitle", name: "subtitle", widget: "text", required: false }
       - { label: "Short Description", name: "short_description", widget: "string", hint: "Used for the card on the homepage" }
       - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM", date_format: "YYYY-MM", time_format: false }
+      - { label: "Display Period", name: "period", widget: "string", required: false, hint: "Optional card date range, e.g., 'May 2026 — Present'. Falls back to Date." }
       - { label: "Category", name: "category", widget: "select", options: ["technical", "activities", "awards"] }
       - { label: "Card Tag", name: "card_tag", widget: "string", hint: "e.g., 'CFD Tool · OpenFOAM'" }
       - { label: "Header Tag", name: "header_tag", widget: "string", hint: "e.g., 'CFD Scientific Computing · OpenFOAM & Python'" }

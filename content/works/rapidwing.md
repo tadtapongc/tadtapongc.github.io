@@ -3,6 +3,7 @@ title: RapidWing
 subtitle: A tool that designs race-car wings automatically. It creates wing shapes, checks them against the competition rules, tests them in airflow simulations on the university supercomputer, and uses each result to choose the next design to try.
 short_description: Automatically generates and tests race-car wing designs for the Rapidamente Formula Student team, built on top of RapidFOAM.
 date: 2026-12
+period: Nov 2026 — Present
 category: technical
 card_tag: Aero Optimization · Python & OpenFOAM
 header_tag: Aerodynamic Design Optimization · Parametric CAD & Bayesian Search

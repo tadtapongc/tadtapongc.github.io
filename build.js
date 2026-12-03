@@ -77,6 +77,7 @@ function generateCard(project) {
   const imageTag = thumbnail
     ? `\n              <img src="${escapeAttr(thumbnail)}" alt="${escapeAttr(project.data.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'">`
     : '';
+  const dateLabel = project.data.period || formatDate(project.data.date);
 
   return `
           <a class="project-card" href="works/${project.data.slug}.html" data-date="${project.data.date || ''}">
@@ -90,7 +91,7 @@ function generateCard(project) {
                 ${project.data.short_description || ''}
               </p>
               <div class="project-footer">
-                <span>${formatDate(project.data.date)}</span>
+                <span>${dateLabel}</span>
                 <span class="project-link">View details →</span>
               </div>
             </div>
