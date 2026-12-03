@@ -6,7 +6,7 @@ date: 2026-12
 period: May 2026 — Present
 order: 1
 category: technical
-card_tag: CFD Platform · OpenFOAM & Python
+card_tag: Simulation Automation · OpenFOAM & Python
 header_tag: CFD Scientific Computing · OpenFOAM Automation & Tooling
 icon: 🌊
 thumbnail: /images/rapidfoam-studio-card.webp

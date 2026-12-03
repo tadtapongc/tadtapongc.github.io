@@ -6,7 +6,7 @@ date: 2026-12
 period: Nov 2026 — Present
 order: 2
 category: technical
-card_tag: Aero Optimization · Python & OpenFOAM
+card_tag: Design Automation · Python & OpenFOAM
 header_tag: Aerodynamic Design Optimization · Parametric CAD & Bayesian Search
 icon: 🪽
 meta_items:
