@@ -40,7 +40,8 @@ test('project pages have landmarks, pager, and social metadata but no showcase b
     assert.doesNotMatch(html, /class="showcase-banner"/, slug);
     assert.match(html, /class="project-pager[^"]*"/, slug);
     assert.match(html, /class="project-divider"/, slug);
-    assert.match(html, /← All work/, slug);
+    assert.doesNotMatch(html, /class="nav-back-link/, slug);
+    assert.doesNotMatch(html, /← All work/, slug);
     assert.match(html, /class="project-all-link"/, slug);
     assert.doesNotMatch(html, /Explore More Work/, slug);
     assert.match(html, /property="og:title"/, slug);
