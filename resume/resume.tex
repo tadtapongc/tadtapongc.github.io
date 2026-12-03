@@ -70,13 +70,13 @@ Coursework outside major: Statics, Differential Equations.
 \entry{RapidFOAM / Airflow Simulation Automation}{May 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
   Python, OpenFOAM, SLURM \;$\cdot$\; \href{https://github.com/tadtapongc/RapidFOAM}{GitHub} (open source, MIT)}
 \begin{itemize}
-  \item Built a Python tool that turns a 3D car model (STL) and one JSON settings file into a ready-to-run OpenFOAM
-        simulation: it builds the simulation grid with boundary layers (snappyHexMesh), sets up the k-$\omega$ SST
-        turbulence model, and runs it in parallel on the CU e-Science HTC-HPC Cluster, Chula's supercomputer (SLURM, MPI).
-  \item Stops each run once forces settle and checks every result (checkMesh, surfaceCheck, y+, convergence).
-  \item Compared against published data. Ahmed body (a standard test car shape) at four rear-slant angles: the drag
-        trend matches wind-tunnel experiments, but absolute drag reads 2--12\% high. 3D wing (NACA 0012): lift and
-        drag about 7\% and 10\% below textbook values.
+  \item Built a Python tool turning a 3D car model (STL) and a JSON config into a ready-to-run OpenFOAM simulation.
+  \item Automates setup: the simulation grid with boundary layers (snappyHexMesh) and k-$\omega$ SST turbulence model.
+  \item Runs each case in parallel on the CU e-Science HTC-HPC Cluster, Chula's supercomputer (SLURM, MPI), stops it
+        once forces settle, and checks the result (checkMesh, surfaceCheck, y+, convergence).
+  \item Compared with wind-tunnel data on the Ahmed body (a standard test car shape) at four rear-slant angles: the
+        drag trend matches, but absolute drag reads 2--12\% high.
+  \item Compared with textbook values on a 3D wing (NACA 0012): lift and drag about 7\% and 10\% low.
   \item Used for about 40 runs to build the car's aero map (downforce and drag vs.\ front and rear ride height).
   \item Set up automated testing (540+ tests) that runs on Windows and Linux on every code change (GitHub Actions).
 \end{itemize}
@@ -102,8 +102,8 @@ Coursework outside major: Statics, Differential Equations.
         computer) to the university cluster; trained the teammate who then built the car's aero map with it.
   \item Main builder of the fiberglass molds for the front and rear wings and of the carbon-fiber wing skins (resin
         infusion), as the team brought the TSAE2027 aero package in-house after seasons of outsourced, overweight parts.
-  \item Also made the carbon endplates and sidepods, learning composites from scratch, and wrote build guides
-        (material weights, layup and cure steps) for the next team.
+  \item Tried several manufacturing methods and wrote build guides for the next team on what worked and what went
+        wrong (e.g., one-sheet layups that trapped air), with material weights and layup and cure steps.
 \end{itemize}
 
 \section{Honors \& Activities}
