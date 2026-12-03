@@ -64,7 +64,7 @@ Coursework outside major: Statics, Differential Equations.
 \textbf{Tools}: Git, GitHub Actions (CI), pytest, Linux, Docker / Apptainer\\
 \textbf{Simulation \& HPC}: OpenFOAM, snappyHexMesh, Ansys Fluent, ParaView, SLURM / MPI\\
 \textbf{Optimization \& Data}: NumPy / SciPy, Bayesian optimization (BoTorch), Optuna, SQLite\\
-\textbf{Design \& Manufacturing}: SolidWorks / CAD, mold making, resin infusion, vacuum bagging, hand layup
+\textbf{Design \& Manufacturing}: SolidWorks, mold making, resin infusion, vacuum bagging, hand layup, CNC / G-code
 
 \section{Projects}
 \entry{RapidFOAM / Airflow Simulation Automation}{May 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
@@ -73,7 +73,7 @@ Coursework outside major: Statics, Differential Equations.
   \item Built a Python tool turning a 3D car model (STL) and a JSON config into a ready-to-run OpenFOAM simulation.
   \item Automates setup: the simulation grid with boundary layers (snappyHexMesh) and k-$\omega$ SST turbulence model.
   \item Runs each case in parallel on the CU e-Science HTC-HPC Cluster (SLURM, MPI), automatically detects when it
-        has converged or is blowing up and stops it, then checks the result (checkMesh, surfaceCheck, y+).
+        has converged or is diverging and stops it, then checks the result (checkMesh, surfaceCheck, y+).
   \item Compared with wind-tunnel data on the Ahmed body (a standard test car shape) at four rear-slant angles: the
         drag trend matches, but absolute drag reads 2--12\% high.
   \item Compared with textbook values on a 3D wing (NACA 0012): lift and drag about 7\% and 10\% low.
@@ -102,15 +102,14 @@ Coursework outside major: Statics, Differential Equations.
         computer) to the university cluster; trained the teammate who then built the car's aero map with it.
   \item Main builder of the fiberglass molds for the front and rear wings and of the carbon-fiber wing skins (resin
         infusion), as the team brought the TSAE2027 aero package in-house after seasons of outsourced, overweight parts.
+  \item Made the carbon sandwich endplates (vacuum-bagged), cutting skins on a CNC router with my own G-code.
   \item Tried several manufacturing methods and wrote build guides for the next team on what worked and what went
         wrong (e.g., one-sheet layups that trapped air), with material weights and layup and cure steps.
 \end{itemize}
 
-\section{Honors \& Activities}
+\section{Honors}
 \entry{Bronze Medalist --- 20th Thailand Olympiad in Informatics (TOI20)}{May 2024}{Representative, Suranaree University of Technology (SUT) training center}
 Earned a national Bronze Medal in algorithmic programming, progressing from zero experience through POSN Camps~1--2,
-Thailand's national olympiad training program (C++, dynamic programming, graph theory).\par\vspace{4pt}
-\entry{CPxCEDT Openhouse 2025, Chula Engineering}{Oct 2025}{Workshop Staff \& Speaker}
-Facilitated workshops and lectures on number systems and radix conversion for prospective engineering applicants.
+Thailand's national olympiad training program (C++, dynamic programming, graph theory).
 
 \end{document}
