@@ -52,61 +52,58 @@
 \fi
 
 \section{Summary}
-Seeking an internship building automation and software for engineering workflows (e.g., simulation, design,
-manufacturing). Computer Engineering undergraduate at Chulalongkorn University and
-National Olympiad medalist; built RapidFOAM, my Formula Student team's CFD automation tool, and RapidWing,
-a wing optimizer in development.
+Computer Engineering student at Chulalongkorn University who builds software for engineers, seeking an internship
+in engineering automation. Built two open-source tools for my Formula Student team: RapidFOAM sets up and runs
+the car's airflow simulations on the university supercomputer automatically, and RapidWing (in development)
+designs and tests race-car wings automatically. Bronze Medalist, Thailand Olympiad in Informatics.
 
 \section{Education}
 \entry{Chulalongkorn University}{Aug 2025 -- Expected May 2029}{B.Eng.\ in Computer Engineering \;$\cdot$\; Second-year student}
-Engineering electives: Statics, Differential Equations.
+Took outside the Computer Engineering curriculum: Statics (mechanical engineering), Differential Equations.
 
 \section{Technical Skills}
-\textbf{Programming}: Python, C++, Git\\
-\textbf{Simulation \& HPC}: OpenFOAM, snappyHexMesh, Ansys Fluent, ParaView, SLURM / MPI, Apptainer, Linux\\
-\textbf{Optimization \& Data}: NumPy / SciPy, Bayesian optimization (BoTorch), Optuna\\
+\textbf{Languages}: Python, C++, SQL\\
+\textbf{Tools}: Git, GitHub Actions (CI), pytest, Linux, Docker / Apptainer, AI-assisted development (Claude Code)\\
+\textbf{Simulation \& HPC}: OpenFOAM, snappyHexMesh, Ansys Fluent, ParaView, SLURM / MPI\\
+\textbf{Optimization \& Data}: NumPy / SciPy, Bayesian optimization (BoTorch), Optuna, SQLite\\
 \textbf{Design \& Manufacturing}: SolidWorks / CAD, mold making, resin infusion, vacuum bagging, hand layup
 
 \section{Projects}
-\entry{RapidFOAM / OpenFOAM Case Generator}{May 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
-  \href{https://github.com/tadtapongc/RapidFOAM}{GitHub}}
+\entry{RapidFOAM / Airflow Simulation Automation}{May 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
+  Python, OpenFOAM, SLURM \;$\cdot$\; \href{https://github.com/tadtapongc/RapidFOAM}{GitHub} (open source, MIT)}
 \begin{itemize}
-  \item Built a zero-dependency Python suite turning an STL model and JSON config into a runnable OpenFOAM
-        external-aero case (snappyHexMesh with boundary layers, k-$\omega$ SST, SLURM/MPI) that auto-stops
-        once forces settle.
-  \item Implemented post-run checks (forces, convergence, checkMesh/surfaceCheck mesh quality, near-wall y+)
-        so bad results are reported instead of silently accepted; compared against published wind-tunnel data
-        (Ahmed body: 25\textdegree{} drag within 1.6\%, other slant angles limited by convergence; NACA 0012 wing
-        within tolerance).
-  \item Ran a one-change-per-run boundary-layer study that raised full-layer surface coverage from 44\% to 50\%,
-        removing a 2--4\% downforce error; recalibrated the mesh-quality rating on 48 real wing meshes.
-  \item Built a browser-based Web Studio to upload models, launch SLURM jobs, watch forces live, and download
-        results safely; used for about 40 runs building the car's aero map; open source (MIT).
+  \item Built a Python tool that turns a 3D car model (STL) and one JSON settings file into a ready-to-run OpenFOAM
+        simulation: it builds the simulation grid with boundary layers (snappyHexMesh), sets up the k-$\omega$ SST
+        turbulence model, and runs it in parallel on the university supercomputer (SLURM, MPI).
+  \item Stops each run once forces settle and checks every result (checkMesh, surfaceCheck, y+, convergence).
+  \item Compared against published data. Ahmed body (a standard test car shape) at four rear-slant angles: the drag
+        trend matches wind-tunnel experiments, but absolute drag reads 2--12\% high. 3D wing (NACA 0012): lift and
+        drag about 7\% and 10\% below textbook values.
+  \item Used for about 40 runs to build the car's aero map (downforce and drag vs.\ front and rear ride height).
+  \item Set up automated testing (540+ tests) that runs on Windows and Linux on every code change (GitHub Actions).
 \end{itemize}
 
-\entry{RapidWing / Wing Design Optimizer}{Nov 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
-  \href{https://github.com/tadtapongc/RapidWing}{GitHub}}
+\entry{RapidWing / Automatic Wing Design Optimizer}{Nov 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
+  Python, NumPy / SciPy, BoTorch, SQLite \;$\cdot$\; \href{https://github.com/tadtapongc/RapidWing}{GitHub}}
 \begin{itemize}
-  \item Built a parametric generator for multi-element FSAE wings (airfoil library, exact slot gap/overlap, 3D
-        lofting) exporting watertight STL and SolidWorks STEP files that agree within 0.1\,mm.
-  \item Added a pre-CFD geometry and rules gate (about 15\,ms per design) that rejects collisions, narrow gaps,
-        and rules-box violations before any supercomputer time is spent.
-  \item Coupled it to RapidFOAM for downforce-vs-drag multi-objective optimization (BoTorch qLogNEHVI,
-        or Optuna on the cluster) with resumable SLURM execution
-        and a Web Studio for comparing designs.
+  \item Generates multi-element race-car wings from parameters (airfoil shapes, chord lengths, angles of attack,
+        slot gaps).
+  \item Rejects broken designs in about 15\,ms with geometry checks (overlapping parts, gaps that are too narrow,
+        watertight surface, competition rule limits) before any simulation time is spent.
+  \item Searches for wings with the most downforce for the least drag using multi-objective Bayesian optimization
+        (BoTorch qLogNEHVI, or Optuna on the cluster), and shows the best trade-offs on a Pareto chart.
+  \item Stores every trial in a SQLite database keyed by a SHA-256 fingerprint of the design, so a restarted search
+        skips simulations it already ran instead of repeating them.
 \end{itemize}
 
 \section{Experience}
 \entry{Rapidamente Formula Student, Chulalongkorn University}{Jun 2026 -- Present}{Aero Team Member, CFD \& Composites}
 \begin{itemize}
-  \item Built the team's CFD automation tool, RapidFOAM (see Projects); used for about 40 aero-map runs.
+  \item Built RapidFOAM (see Projects) and taught the teammate who built the car's aero map how to use it.
   \item Part of the team that brought manufacturing of the TSAE2027 aero package (wings, endplates, sidepods) in-house
         after seasons of outsourced, overweight parts, learning composites from scratch.
-  \item Helped build split fiberglass negative molds for the front and rear wing main planes from hot-wire-cut foam plugs
-        (epoxy seal, 2K filler and primer, wax/PVA release, gelcoat, staged CSM and woven-roving layup).
-  \item Resin-infused carbon main-plane skins (at least 0.8 bar vacuum) and helped assemble the fully fitted front wing.
-  \item Made carbon/XPS-foam sandwich endplates (vacuum-bagged, CNC-cut skins) and hand-laid carbon sidepods over a
-        dissolvable foam form; documented material weights, ply schedules, and cure steps for the next team.
+  \item Helped build the fiberglass molds for the front and rear wings, made carbon-fiber wing skins (resin infusion),
+        endplates and sidepods, and wrote build guides (material weights, layup and cure steps) for the next team.
 \end{itemize}
 
 \section{Honors \& Activities}
