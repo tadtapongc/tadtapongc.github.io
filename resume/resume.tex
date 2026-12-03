@@ -89,7 +89,8 @@ Coursework outside major: Statics, Differential Equations.
   \item Rejects broken designs in about 15\,ms with geometry checks (overlapping parts, gaps that are too narrow,
         watertight surface, competition rule limits) before any simulation time is spent.
   \item Searches for wings with the most downforce for the least drag using multi-objective Bayesian optimization
-        (BoTorch qLogNEHVI, or Optuna on the cluster), and shows the best trade-offs on a Pareto chart.
+        (BoTorch qLogNEHVI, run in an Apptainer container because the cluster's OS is too old for it;
+        Optuna as a fallback), and shows the best trade-offs on a Pareto chart.
   \item Stores every trial in a SQLite database keyed by a SHA-256 fingerprint of the design, so a restarted search
         skips simulations it already ran instead of repeating them.
 \end{itemize}
@@ -97,7 +98,8 @@ Coursework outside major: Statics, Differential Equations.
 \section{Experience}
 \entry{Rapidamente Formula Student, Chulalongkorn University}{May 2026 -- Present}{Aero Team Member, CFD \& Composites}
 \begin{itemize}
-  \item Built RapidFOAM (see Projects) and taught the teammate who built the car's aero map how to use it.
+  \item Ansys Fluent was hard to set up, slow on our laptops, and unusable without a powerful computer, so I built
+        RapidFOAM to run on the university cluster instead; taught the teammate who built the aero map to use it.
   \item Main builder of the fiberglass molds for the front and rear wings and of the carbon-fiber wing skins (resin
         infusion), as the team brought the TSAE2027 aero package in-house after seasons of outsourced, overweight parts.
   \item Also made the carbon endplates and sidepods, learning composites from scratch, and wrote build guides
