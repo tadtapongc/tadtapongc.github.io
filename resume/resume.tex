@@ -1,0 +1,119 @@
+% Resume source for resume.pdf. Build: pdflatex resume.tex (or tectonic resume.tex / Overleaf).
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.6in,top=0.45in,bottom=0.4in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{graphicx}
+
+\definecolor{accent}{HTML}{2E5A88}
+\definecolor{rule}{HTML}{B8C4D6}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.2em,topsep=1pt,itemsep=1pt,parsep=0pt,label=\textbullet}
+
+% \entry{Title}{Date}{Subtitle}
+\newcommand{\entry}[3]{%
+  \textbf{#1}\hfill{\small\itshape #2}\\
+  {\itshape #3}\par}
+
+\begin{document}
+
+\newcommand{\resumeheader}{%
+{\fontsize{24}{28}\selectfont\bfseries Tadtapong Chuenchumsaeng}\par\vspace{3pt}
+{\large Computer Engineering Student \;$\cdot$\; Engineering Workflow Automation}\par\vspace{2pt}
+{\small Bangkok, Thailand \;$\cdot$\; +66 95 325 4203 \;$\cdot$\;
+  \href{mailto:6832083321@student.chula.ac.th}{6832083321@student.chula.ac.th}}\par
+{\small \href{https://github.com/tadtapongc}{github.com/tadtapongc} \;$\cdot$\;
+  \href{https://linkedin.com/in/tadtapongc}{linkedin.com/in/tadtapongc} \;$\cdot$\;
+  \href{https://tadtapongc.github.io}{tadtapongc.github.io}}\par}
+% Photo version: define \photofile (and optionally \phototrim, in pixels: left bottom right top)
+% before \input-ing this file (see resume-photo.tex).
+\ifdefined\photofile
+  \begin{minipage}[t]{0.82\textwidth}\vspace{0pt}\resumeheader\end{minipage}\hfill
+  \begin{minipage}[t]{0.16\textwidth}\vspace{0pt}\raggedleft
+    \ifdefined\phototrim\else\def\phototrim{0 0 0 0}\fi
+    \edef\photoopts{trim=\phototrim,clip,height=0.86in}%
+    \expandafter\includegraphics\expandafter[\photoopts]{\photofile}\end{minipage}\par
+\else
+  \resumeheader
+\fi
+
+\section{Summary}
+Seeking an internship building automation and software for engineering workflows (e.g., simulation, design,
+manufacturing). Computer Engineering undergraduate at Chulalongkorn University and
+National Olympiad medalist; built RapidFOAM, my Formula Student team's CFD automation tool, and RapidWing,
+a wing optimizer in development.
+
+\section{Education}
+\entry{Chulalongkorn University}{Aug 2025 -- Present}{B.Eng.\ in Computer Engineering}
+Engineering electives: Statics, Differential Equations.
+
+\section{Technical Skills}
+\textbf{Programming}: Python, C++, Git\\
+\textbf{Simulation \& HPC}: OpenFOAM, snappyHexMesh, Ansys Fluent, ParaView, SLURM / MPI, Apptainer, Linux\\
+\textbf{Optimization \& Data}: NumPy / SciPy, Bayesian optimization (BoTorch), Optuna\\
+\textbf{Design \& Manufacturing}: SolidWorks / CAD, mold making, resin infusion, vacuum bagging, hand layup
+
+\section{Projects}
+\entry{RapidFOAM / OpenFOAM Case Generator}{May 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
+  \href{https://github.com/tadtapongc/RapidFOAM}{GitHub}}
+\begin{itemize}
+  \item Built a zero-dependency Python suite turning an STL model and JSON config into a runnable OpenFOAM
+        external-aero case (snappyHexMesh with boundary layers, k-$\omega$ SST, SLURM/MPI) that auto-stops
+        once forces settle.
+  \item Implemented post-run checks (forces, convergence, checkMesh/surfaceCheck mesh quality, near-wall y+)
+        so bad results are reported instead of silently accepted; validated against published wind-tunnel data
+        (Ahmed body: 25\textdegree{} drag within 1.6\%, other slant angles limited by convergence; NACA 0012 wing
+        within tolerance).
+  \item Ran a one-change-per-run boundary-layer study that raised full-layer surface coverage from 44\% to 50\%,
+        removing a 2--4\% downforce error; recalibrated the mesh-quality rating on 48 real wing meshes.
+  \item Built a browser-based Web Studio to upload models, launch SLURM jobs, watch forces live, and download
+        results safely; used for about 40 runs building the car's aero map; open source (MIT).
+\end{itemize}
+
+\entry{RapidWing / Wing Design Optimizer}{Nov 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
+  \href{https://github.com/tadtapongc/RapidWing}{GitHub}}
+\begin{itemize}
+  \item Built a parametric generator for multi-element FSAE wings (airfoil library, exact slot gap/overlap, 3D
+        lofting) exporting watertight STL and SolidWorks STEP files that agree within 0.1\,mm.
+  \item Added a pre-CFD geometry and rules gate (about 15\,ms per design) that rejects collisions, narrow gaps,
+        and rules-box violations before any supercomputer time is spent.
+  \item Coupled it to RapidFOAM for downforce-vs-drag multi-objective optimization (BoTorch qLogNEHVI,
+        or Optuna on the cluster) with resumable SLURM execution
+        and a Web Studio for comparing designs.
+\end{itemize}
+
+\section{Experience}
+\entry{Rapidamente Formula Student, Chulalongkorn University}{Jun 2026 -- Present}{Composites Engineer}
+\begin{itemize}
+  \item Helped bring manufacturing of the TSAE2027 aero package (wings, endplates, sidepods) in-house after seasons of
+        outsourced, overweight parts, building a repeatable tooling and layup process with a team new to composites.
+  \item Built split fiberglass negative molds for the front and rear wing main planes from hot-wire-cut foam plugs
+        (epoxy seal, 2K filler and primer, wax/PVA release, gelcoat, staged CSM and woven-roving layup).
+  \item Resin-infused the carbon main-plane skins under at least 0.8 bar vacuum and supported assembly around ribs and
+        spar, completing a fully fitted front wing.
+  \item Made carbon/XPS-foam sandwich endplates (vacuum-bagged, CNC-cut skins) and hand-laid carbon sidepods over a
+        dissolvable foam form; documented material weights, ply schedules, and cure steps for the next team.
+\end{itemize}
+
+\section{Honors \& Activities}
+\entry{Bronze Medalist --- 20th Thailand Olympiad in Informatics (TOI20)}{May 2024}{SUT Center Representative}
+Earned a national Bronze Medal in algorithmic programming, progressing from zero experience through POSN Camps 1--2
+(C++, dynamic programming, graph theory).\par\vspace{4pt}
+\entry{CPxCEDT Openhouse 2025, Chula Engineering}{Oct 2025}{Workshop Staff \& Speaker}
+Facilitated workshops and lectures on number systems and radix conversion for prospective engineering applicants.
+
+\end{document}
