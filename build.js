@@ -156,6 +156,9 @@ function validateFrontmatter(data, filename) {
   if (data.date && !/^\d{4}-\d{2}$/.test(data.date)) {
     warnings.push(`  ⚠ Invalid date format "${data.date}" in ${filename} (expected YYYY-MM)`);
   }
+  if (data.order !== undefined && data.order !== null && (typeof data.order !== 'number' || !Number.isFinite(data.order))) {
+    warnings.push(`  ⚠ Invalid order "${data.order}" in ${filename} (expected a number)`);
+  }
   if (data.banner && !imageExists(data.banner)) {
     warnings.push(`  ⚠ Social image not found "${data.banner}" in ${filename}`);
   }
@@ -198,8 +201,15 @@ function readProjects() {
     }
   }
 
-  // Sort descending by date
-  return projects.sort((a, b) => (b.data.date || '1970-01').localeCompare(a.data.date || '1970-01'));
+  // Sort ascending by explicit order, then descending by date, then slug
+  return projects.sort((a, b) => {
+    const orderA = typeof a.data.order === 'number' && Number.isFinite(a.data.order) ? a.data.order : Infinity;
+    const orderB = typeof b.data.order === 'number' && Number.isFinite(b.data.order) ? b.data.order : Infinity;
+    if (orderA !== orderB) return orderA - orderB;
+    const dateCmp = (b.data.date || '1970-01').localeCompare(a.data.date || '1970-01');
+    if (dateCmp !== 0) return dateCmp;
+    return (a.data.slug || '').localeCompare(b.data.slug || '');
+  });
 }
 
 function buildProjectPages(projects) {

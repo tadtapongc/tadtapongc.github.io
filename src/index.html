@@ -286,16 +286,6 @@
     });
 
     // Initialize default category view & entry counter on page load
-    document.querySelectorAll('.projects-grid').forEach(grid => {
-      const cards = Array.from(grid.querySelectorAll('.project-card'));
-      cards.sort((a, b) => {
-        const dateA = a.getAttribute('data-date') || '1970-01';
-        const dateB = b.getAttribute('data-date') || '1970-01';
-        return dateB.localeCompare(dateA); // Descending order
-      });
-      cards.forEach(card => grid.appendChild(card));
-    });
-
     const validFilters = ['technical', 'activities', 'awards'];
     const requestedFilter = new URLSearchParams(window.location.search).get('filter');
     filterTab(validFilters.includes(requestedFilter) ? requestedFilter : 'technical');

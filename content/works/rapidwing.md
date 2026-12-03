@@ -4,6 +4,7 @@ subtitle: A tool that designs race-car wings automatically. It creates wing shap
 short_description: Automatically generates and tests race-car wing designs for the Rapidamente Formula Student team, built on top of RapidFOAM.
 date: 2026-12
 period: Nov 2026 — Present
+order: 2
 category: technical
 card_tag: Aero Optimization · Python & OpenFOAM
 header_tag: Aerodynamic Design Optimization · Parametric CAD & Bayesian Search

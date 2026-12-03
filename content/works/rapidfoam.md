@@ -4,6 +4,7 @@ subtitle: A tool that turns a 3D model of a race-car part into a ready-to-run ai
 short_description: Automates airflow simulations for the Rapidamente Formula Student team, from a 3D model to supercomputer results in a browser.
 date: 2026-12
 period: May 2026 — Present
+order: 1
 category: technical
 card_tag: CFD Platform · OpenFOAM & Python
 header_tag: CFD Scientific Computing · OpenFOAM Automation & Tooling

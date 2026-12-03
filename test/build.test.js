@@ -111,6 +111,18 @@ test('homepage cards display configured date periods and single-date fallbacks',
   assert.match(output, /<span>May 2024<\/span>/);
 });
 
+test('homepage preserves build-time explicit project order without client-side re-sorting', () => {
+  const source = read('src/index.html');
+  const output = read('index.html');
+
+  assert.doesNotMatch(source, /cards\.sort\(/);
+
+  const rapidfoamIdx = output.indexOf('href="works/rapidfoam.html"');
+  const rapidwingIdx = output.indexOf('href="works/rapidwing.html"');
+  const tsaeIdx = output.indexOf('href="works/tsae2027.html"');
+  assert.ok(rapidfoamIdx > -1 && rapidwingIdx > rapidfoamIdx && tsaeIdx > rapidwingIdx);
+});
+
 test('every referenced local image exists', () => {
   const pages = [
     'index.html',

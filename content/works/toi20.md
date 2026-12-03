@@ -3,6 +3,7 @@ title: TOI20 Bronze Medalist
 subtitle: Starting with zero programming experience, advanced through intensive POSN training camps to represent the SUT Center and earn a Bronze Medal at the 20th Thailand Olympiad in Informatics (TOI20).
 short_description: Bronze Medalist representing the SUT Center at the 20th Thailand Olympiad in Informatics (TOI20).
 date: 2024-05
+order: 5
 category: awards
 card_tag: National Olympiad · Algorithmic Programming & C++
 header_tag: National Olympiad · Algorithmic Programming & C++

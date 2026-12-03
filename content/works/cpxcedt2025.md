@@ -3,6 +3,7 @@ title: CPxCEDT Openhouse 2025
 subtitle: Facilitated academic workshops and delivered interactive lectures on computer number systems and radix conversion to inspire prospective high school engineering applicants.
 short_description: Workshop staff & mentor for high school students exploring computer engineering at CPxCEDT Openhouse 2025.
 date: 2025-10
+order: 4
 category: activities
 card_tag: Leadership & Community
 header_tag: Leadership & Community · Academic Workshop
