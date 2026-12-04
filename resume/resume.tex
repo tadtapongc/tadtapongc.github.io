@@ -42,11 +42,16 @@
 % Photo version: define \photofile (and optionally \phototrim, in pixels: left bottom right top)
 % before \input-ing this file (see resume-photo.tex).
 \ifdefined\photofile
-  \begin{minipage}[t]{0.82\textwidth}\vspace{0pt}\resumeheader\end{minipage}\hfill
-  \begin{minipage}[t]{0.16\textwidth}\vspace{0pt}\raggedleft
-    \ifdefined\phototrim\else\def\phototrim{0 0 0 0}\fi
-    \edef\photoopts{trim=\phototrim,clip,height=0.86in}%
-    \expandafter\includegraphics\expandafter[\photoopts]{\photofile}\end{minipage}\par
+  % Both boxes line up on the name's baseline (not their top edges), so the header starts at the
+  % same height as the no-photo version; the photo is raised so its top lines up with the name.
+  \ifdefined\phototrim\else\def\phototrim{0 0 0 0}\fi
+  \edef\photoopts{trim=\phototrim,clip,height=0.86in}%
+  \newlength{\nameheight}%
+  \settoheight{\nameheight}{\fontsize{24}{28}\selectfont\bfseries Tadtapong Chuenchumsaeng}%
+  \begin{minipage}[t]{0.82\textwidth}\resumeheader\end{minipage}\hfill
+  \begin{minipage}[t]{0.16\textwidth}\raggedleft
+    \raisebox{\dimexpr\nameheight-\height\relax}{\expandafter\includegraphics\expandafter[\photoopts]{\photofile}}%
+  \end{minipage}\par
 \else
   \resumeheader
 \fi
@@ -57,7 +62,7 @@ Student team that automate airflow simulation (RapidFOAM) and wing design (Rapid
 
 \section{Education}
 \entry{Chulalongkorn University}{Aug 2025 -- Expected May 2029}{B.Eng.\ in Computer Engineering \;$\cdot$\; Second-year student}
-Coursework outside major: Statics, Differential Equations.
+GPAX: 3.53 (first year)
 
 \section{Technical Skills}
 \textbf{Languages}: Python, C++\\
