@@ -59,28 +59,29 @@
 \fi
 
 \section{Summary}
-Computer Engineering student who builds tools that automate repetitive work. Focused on
-\textbf{knowing what to build and checking that it is correct}. For my Formula Student team, built tools
-that automatically run the car's airflow simulations and search for the best wing design. TOI Bronze Medalist.
+Second-year Computer Engineering student interested in automation and building tools for real teams.
+On the Formula Student team, replaced slow manual simulation setup with a tool that generates ready-to-run
+simulations from a 3D car model, and built an optimizer that designs race-car wings.
 
 \section{Education}
-\entry{Chulalongkorn University}{Aug 2025 -- Expected May 2029}{B.Eng.\ in Computer Engineering \;$\cdot$\; Second-year student}
-GPAX: 3.53 (first year)
+\entry{Chulalongkorn University}{Aug 2025 -- Expected May 2029}{B.Eng.\ in Computer Engineering}
+GPAX: 3.53/4.00 (first year)
 
 \section{Projects}
 \entry{RapidFOAM / Airflow Simulation Automation}{May 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
   Python, FastAPI, OpenFOAM, SLURM \;$\cdot$\; \href{https://github.com/tadtapongc/RapidFOAM}{GitHub} (open source, MIT)}
 \begin{itemize}
   \item \textbf{Problem:} our team ran airflow simulations in Ansys Fluent on laptops, which was slow and
-        hard to set up. Built a tool that turns a 3D car model and a short config into a ready-to-run
-        simulation on the university's HPC cluster.
+        hard to set up. Built a tool that turns a 3D car model and a short config into a simulation
+        ready to run locally or on an HPC cluster.
   \item \textbf{Web Studio:} built a browser app so teammates can upload a model, submit it to the
-        cluster and watch forces and convergence live, without writing scripts or logging into the cluster.
-  \item \textbf{Adoption:} trained the teammate who then used it for about 40 runs to build the car's
-        aero map (downforce and drag vs.\ ride height).
-  \item \textbf{Checking it's correct:} detects converged or diverging runs and stops them, checks mesh
-        and surface quality, and reports problems instead of silently giving wrong numbers. Compared with
-        wind-tunnel data (Ahmed body: same drag trend, 2--12\% high) and textbook values (NACA 0012 wing).
+        cluster and watch progress and results live, without writing scripts or logging into the cluster.
+  \item \textbf{Adoption:} trained a teammate, who used it for about 40 runs to map
+        downforce and drag across car setups.
+  \item \textbf{Verification:} stops each run automatically once the result settles, or early if
+        it is going wrong; checks the 3D model and simulation grid for errors, and reports problems instead of silently giving wrong numbers.
+  \item \textbf{Validation:} simulated standard test shapes (a simplified car body and a wing) and
+        compared the drag and lift with published wind-tunnel measurements and textbook values.
   \item \textbf{Testing:} 540+ automated tests run on Windows and Linux on every code change (GitHub Actions).
 \end{itemize}
 
@@ -89,35 +90,33 @@ GPAX: 3.53 (first year)
 \begin{itemize}
   \item \textbf{Automatic search:} finds race-car wings with the most downforce for the least drag
         (multi-objective Bayesian optimization), instead of designing and simulating each wing by hand.
-  \item \textbf{Early rejection:} geometry checks throw out broken or rule-breaking designs
+  \item \textbf{Early rejection:} geometry checks filter out invalid or rule-breaking designs
         in about 15\,ms, before any simulation time is spent.
-  \item \textbf{Checking it's correct:} verifies every generated 3D surface is watertight, and re-runs the
-        best designs at higher accuracy to confirm the quick simulations rank them the same way.
+  \item \textbf{Verification:} checks every generated wing is a closed 3D shape with no gaps or holes, and re-runs the
+        best designs at higher accuracy to confirm the fast simulations ranked them correctly.
   \item \textbf{Resumable:} stores every trial in a SQLite database, so a restarted search skips simulations it already ran;
         packaged the optimizer in Docker / Apptainer because the cluster's OS was too old for it.
 \end{itemize}
 
 \entry{Personal Portfolio Site}{Jul 2025 -- Present}{Creator \;$\cdot$\; JavaScript, Sveltia CMS, GitHub Actions \;$\cdot$\;
   \href{https://tadtapongc.github.io}{tadtapongc.github.io}}
-Edit content in a browser CMS; a GitHub Actions build regenerates every project page and the sitemap automatically.
+Content is edited in a browser CMS; GitHub Actions then rebuilds every project page and the sitemap.
 
 \section{Experience}
 \entry{Rapidamente Formula Student, Chulalongkorn University}{May 2026 -- Present}{Aero Team Member, CFD \& Composites}
 \begin{itemize}
-  \item \textbf{In-house build:} main builder of the fiberglass molds and carbon-fiber wing skins (resin infusion) as the team
-        brought the TSAE2027 aero package in-house after seasons of outsourced, overweight parts.
+  \item \textbf{In-house build:} the main builder of the fiberglass molds and carbon-fiber wing skins (resin infusion) as the team
+        brought the aerodynamic parts for its 2027 competition car in-house after seasons of outsourced, overweight parts.
   \item \textbf{Build guide:} wrote a step-by-step guide for future members starting with no composites experience,
-        recording what worked and what failed (e.g., one-sheet layups that trapped air).
+        recording what worked and what failed (e.g., laying a fiberglass layer as one large sheet, which trapped air).
 \end{itemize}
 
-\entry{CPxCEDT Openhouse 2025, Chula Engineering}{Oct 2025}{Workshop Staff \& Speaker}
-Taught number systems and radix conversion to high-school applicants through interactive exercises.
 
 \section{Technical Skills}
 \textbf{Languages}: Python, C++\\
 \textbf{Tools}: Git, GitHub Actions (CI), pytest, FastAPI, Linux, Docker / Apptainer, SSH / SLURM automation\\
 \textbf{Data \& Optimization}: NumPy / SciPy, SQLite, Bayesian optimization (BoTorch), Optuna\\
-\textbf{Engineering}: OpenFOAM, Ansys Fluent, ParaView, SolidWorks, CNC / G-code, composites manufacturing
+\textbf{Engineering}: CFD (OpenFOAM, Ansys Fluent), ParaView, SolidWorks, CNC / G-code, composites manufacturing
 
 \section{Honors}
 \entry{Bronze Medalist --- 20th Thailand Olympiad in Informatics (TOI20)}{May 2024}{Representative, Suranaree University of Technology (SUT) training center}
