@@ -19,7 +19,7 @@ meta_items:
     value: Rapidamente Formula Student, Chulalongkorn University (2026)
     link: ''
   - label: Core Skills & Tools
-    value: Python (stdlib), FastAPI, Three.js, OpenFOAM v2606, SLURM/MPI, CFD Validation
+    value: Python (stdlib), FastAPI (REST APIs), Three.js, OpenFOAM v2606, SLURM/MPI, CFD Validation
     link: ''
   - label: GitHub Repo
     value: Visit Repo ↗

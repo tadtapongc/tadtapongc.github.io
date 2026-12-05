@@ -17,7 +17,7 @@ meta_items:
     value: Rapidamente Formula Student, Chulalongkorn University (2026)
     link: ''
   - label: Core Skills & Tools
-    value: Python, NumPy/SciPy, BoTorch, Optuna, OpenFOAM, SLURM, FastAPI, Three.js
+    value: Python, NumPy/SciPy, BoTorch, Optuna, SQLite, Docker/Apptainer, FastAPI, OpenFOAM, SLURM
     link: ''
   - label: GitHub Repo
     value: Visit Repo ↗
