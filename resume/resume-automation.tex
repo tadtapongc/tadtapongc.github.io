@@ -59,9 +59,9 @@
 \fi
 
 \section{Summary}
-Second-year Computer Engineering student interested in automation and building tools for real teams.
-On the Formula Student team, replaced slow manual simulation setup with a tool that generates ready-to-run
-simulations from a 3D car model, and built an optimizer that designs race-car wings.
+Second-year Computer Engineering student focused on workflow automation and building internal tools for real teams.
+On Chulalongkorn's Formula Student team, replaced manual simulation setup with an automated pipeline and browser UI
+used for about 40 runs, and built an optimizer that automatically designs race-car wings.
 
 \section{Education}
 \entry{Chulalongkorn University}{Aug 2025 -- Expected May 2029}{B.Eng.\ in Computer Engineering}
@@ -71,9 +71,9 @@ GPAX: 3.53/4.00 (first year)
 \entry{RapidFOAM / Airflow Simulation Automation}{May 2026 -- Present}{Creator \& Maintainer \;$\cdot$\;
   Python, FastAPI, OpenFOAM, SLURM \;$\cdot$\; \href{https://github.com/tadtapongc/RapidFOAM}{GitHub} (open source, MIT)}
 \begin{itemize}
-  \item \textbf{Problem:} our team ran airflow simulations in Ansys Fluent on laptops, which was slow and
-        hard to set up. Built a tool that turns a 3D car model and a short config into a simulation
-        ready to run locally or on an HPC cluster.
+  \item \textbf{Problem:} our team manually configured every airflow simulation in Ansys Fluent on laptops.
+        Built a tool that turns a 3D car model and a short config into a ready-to-run simulation
+        locally or on an HPC cluster.
   \item \textbf{Web Studio:} built a browser app so teammates can upload a model, submit it to the
         cluster and watch progress and results live, without writing scripts or logging into the cluster.
   \item \textbf{Adoption:} trained a teammate, who used it for about 40 runs to map
@@ -94,8 +94,8 @@ GPAX: 3.53/4.00 (first year)
         in about 15\,ms, before any simulation time is spent.
   \item \textbf{Verification:} checks every generated wing is a closed 3D shape with no gaps or holes, and re-runs the
         best designs at higher accuracy to confirm the fast simulations ranked them correctly.
-  \item \textbf{Resumable:} stores every trial in a SQLite database, so a restarted search skips simulations it already ran;
-        packaged the optimizer in Docker / Apptainer because the cluster's OS was too old for it.
+  \item \textbf{Resumable \& portable:} stores every trial in a SQLite database, so a restarted search skips simulations it already ran;
+        packaged the optimizer in Docker / Apptainer to run reproducibly on an older HPC cluster OS.
 \end{itemize}
 
 \entry{Personal Portfolio Site}{Jul 2025 -- Present}{Creator \;$\cdot$\; JavaScript, Sveltia CMS, GitHub Actions \;$\cdot$\;
@@ -105,7 +105,7 @@ Content is edited in a browser CMS; GitHub Actions then rebuilds every project p
 \section{Experience}
 \entry{Rapidamente Formula Student, Chulalongkorn University}{May 2026 -- Present}{Aero Team Member, CFD \& Composites}
 \begin{itemize}
-  \item \textbf{In-house build:} the main builder of the fiberglass molds and carbon-fiber wing skins (resin infusion) as the team
+  \item \textbf{In-house build:} led fabrication of the fiberglass molds and carbon-fiber wing skins (resin infusion) as the team
         brought the aerodynamic parts for its 2027 competition car in-house after seasons of outsourced, overweight parts.
   \item \textbf{Build guide:} wrote a step-by-step guide for future members starting with no composites experience,
         recording what worked and what failed (e.g., laying a fiberglass layer as one large sheet, which trapped air).
@@ -113,8 +113,8 @@ Content is edited in a browser CMS; GitHub Actions then rebuilds every project p
 
 
 \section{Technical Skills}
-\textbf{Languages}: Python, C++\\
-\textbf{Tools}: Git, GitHub Actions (CI), pytest, FastAPI, Linux, Docker / Apptainer, SSH / SLURM automation\\
+\textbf{Languages}: Python, C++, SQL\\
+\textbf{Tools}: Git, GitHub Actions (CI), pytest, FastAPI (REST APIs), Linux, Docker / Apptainer, SSH / SLURM\\
 \textbf{Data \& Optimization}: NumPy / SciPy, SQLite, Bayesian optimization (BoTorch), Optuna\\
 \textbf{Engineering}: CFD (OpenFOAM, Ansys Fluent), ParaView, SolidWorks, CNC / G-code, composites manufacturing
 
