@@ -11,7 +11,7 @@ header_tag: Aerodynamic Design Optimization · Parametric CAD & Bayesian Search
 icon: 🪽
 meta_items:
   - label: Role / Type
-    value: Lead Developer
+    value: Creator & Maintainer
     link: ''
   - label: Timeline / Context
     value: Rapidamente Formula Student, Chulalongkorn University (2026)
@@ -74,6 +74,6 @@ RapidWing is in active development for the **Rapidamente Formula Student** aero 
 
 The final report ranks the best compromise designs for each Formula Student event. Skidpad, a tight circle, mostly rewards downforce. Endurance, a long race, gives much more weight to low drag. The top designs are exported as 3D files and SolidWorks CAD files.
 
-The simulations underneath come from RapidFOAM, which has been checked against published wind-tunnel measurements, including one test case within 1.6% of the measured drag. RapidWing itself has 81 automated tests covering the wing shapes, rule checks, the search methods, resuming after interruptions, and the web app. They replace the slow simulations with stand-ins so they run quickly. They run automatically on Windows and Linux with every change; a few need optional extra software and are skipped without it.
+The simulations underneath come from RapidFOAM, which has been checked against published wind-tunnel measurements, with car-body drag within 1–10% of the measurement on a standard test shape. RapidWing itself has 81 automated tests covering the wing shapes, rule checks, the search methods, resuming after interruptions, and the web app. They replace the slow simulations with stand-ins so they run quickly. They run automatically on Windows and Linux with every change; a few need optional extra software and are skipped without it.
 
 RapidWing has clear limits. It only searches the range of designs a person sets up, the simulations have known weaknesses, and any design it suggests still needs a more detailed check and, eventually, testing on the real car. It doesn't replace engineering judgement. It points the team's limited supercomputer time and attention at the designs most worth building.

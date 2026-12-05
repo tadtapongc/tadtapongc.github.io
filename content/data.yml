@@ -1,10 +1,7 @@
-bio: "Computer Engineering student at Chulalongkorn University building tools that automate engineering workflows, from simulation setup to design optimization."
+bio: "Second-year Computer Engineering student at Chulalongkorn University, interested in automation and building tools for real teams. On the Rapidamente Formula Student team, I replaced our slow, manual simulation setup with a tool that generates ready-to-run simulations, and built an optimizer that designs race-car wings."
 
 education:
   - period: "Aug 2025 — Expected May 2029"
     degree: "B.Eng. Computer Engineering"
     school: "Chulalongkorn University"
     curriculum_url: "https://www.cp.eng.chula.ac.th/academic/undergrad/cp"
-    electives:
-      - "Statics"
-      - "Differential Equations"
