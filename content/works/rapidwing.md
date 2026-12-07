@@ -9,6 +9,8 @@ category: technical
 card_tag: Design Automation · Python & OpenFOAM
 header_tag: Aerodynamic Design Optimization · Parametric CAD & Bayesian Search
 icon: 🪽
+thumbnail: /images/rapidwing-front-wing-3d.png
+banner: /images/rapidwing-studio-og.jpg
 meta_items:
   - label: Role / Type
     value: Creator & Maintainer
@@ -59,7 +61,31 @@ My goals were:
 
 - **Built for a busy shared supercomputer.** RapidWing keeps several simulations running at once on the university cluster. It avoids older machines that can't run the software, automatically retries a job once when a machine fails, and when restarted, it reconnects to jobs that were still running or cleanly discards ones that were lost.
 
-- **A web app to see it all.** A browser app, in the same style as RapidFOAM's, lets you build a wing visually with a live 3D preview, set up and launch runs on the supercomputer, and explore the results. Charts show the trade-off between downforce and drag and which settings matter most, and you can compare designs side by side. For every simulation it shows whether the result had settled, so an unreliable result is visible before anyone trusts it.
+- **A web app to see it all.** A browser app, in the same style as RapidFOAM's, lets you build a wing visually with live 2D cross-section and 3D previews, check FSAE rules and clearances in tens of milliseconds, inspect the coupled RapidFOAM wind tunnel and mesh plan, set up and launch optimization or sweep runs on the supercomputer, and explore the results. Charts show the trade-off between downforce and drag and which settings matter most, and you can compare designs side by side. For every simulation it shows whether the result had settled, so an unreliable result is visible before anyone trusts it.
+
+<figure class="project-figure">
+  <a href="../images/rapidwing-front-wing-3d.png" target="_blank" rel="noopener"><img src="../images/rapidwing-front-wing-3d.png" alt="RapidWing Studio 3D Wing Designer showing a three-element ground-effect front wing inside its FSAE rules box alongside element controls" width="1920" height="1080" loading="lazy" decoding="async"></a>
+  <figcaption>Wing Designer in RapidWing Studio: three-element ground-effect front wing with endplate, footplate, FSAE rules box, and live mesh/rules gate (click any image to view full 1080p).</figcaption>
+</figure>
+
+<div class="project-gallery">
+  <figure>
+    <a href="../images/rapidwing-wing-2d.png" target="_blank" rel="noopener"><img src="../images/rapidwing-wing-2d.png" alt="2D airfoil cross-section view showing a three-element rear wing inside the 750 by 700 mm FSAE rules box with slot gap and overlap callouts" width="1920" height="1080" loading="lazy" decoding="async"></a>
+    <figcaption>2D cross-section designer with exact slot-gap/overlap placement and instant FSAE rules-box checking.</figcaption>
+  </figure>
+  <figure>
+    <a href="../images/rapidwing-rear-wing-3d.png" target="_blank" rel="noopener"><img src="../images/rapidwing-rear-wing-3d.png" alt="3D rear wing designer showing three elements, endplate, and trailing-edge Gurney flap inside the rules box" width="1920" height="1080" loading="lazy" decoding="async"></a>
+    <figcaption>Three-element FSAE rear wing with watertight per-part meshes and trailing-edge Gurney flap controls.</figcaption>
+  </figure>
+  <figure>
+    <a href="../images/rapidwing-cfd-setup.png" target="_blank" rel="noopener"><img src="../images/rapidwing-cfd-setup.png" alt="CFD Setup tab showing the live RapidFOAM virtual wind tunnel, wake refinement boxes, base cell size, and y+ estimate" width="1920" height="1080" loading="lazy" decoding="async"></a>
+    <figcaption>Coupled RapidFOAM CFD setup: live wind-tunnel domain, wake boxes, mesh count, y+ preview, and grid-study launcher.</figcaption>
+  </figure>
+  <figure>
+    <a href="../images/rapidwing-launcher.png" target="_blank" rel="noopener"><img src="../images/rapidwing-launcher.png" alt="Optimization launcher showing design-space bounds, Sobol feasibility pre-check, multi-objective Stage 1 to Stage 2 settings, and 1D parameter sweeps" width="1920" height="1080" loading="lazy" decoding="async"></a>
+    <figcaption>Optimization &amp; sweep launcher: variable bounds, Sobol feasibility check, resumable SQLite trials, and SLURM dispatch.</figcaption>
+  </figure>
+</div>
 
 <!-- Highlight Card / Insight -->
 
@@ -74,6 +100,6 @@ RapidWing is in active development for the **Rapidamente Formula Student** aero 
 
 The final report ranks the best compromise designs for each Formula Student event. Skidpad, a tight circle, mostly rewards downforce. Endurance, a long race, gives much more weight to low drag. The top designs are exported as 3D files and SolidWorks CAD files.
 
-The simulations underneath come from RapidFOAM, which has been checked against published wind-tunnel measurements, with car-body drag within 1–10% of the measurement on a standard test shape. RapidWing itself has 81 automated tests covering the wing shapes, rule checks, the search methods, resuming after interruptions, and the web app. They replace the slow simulations with stand-ins so they run quickly. They run automatically on Windows and Linux with every change; a few need optional extra software and are skipped without it.
+The simulations underneath come from RapidFOAM, which has been checked against published wind-tunnel measurements, with car-body drag within 1–10% of the measurement on a standard test shape. RapidWing itself has 117 automated tests covering the wing shapes, rule checks, the search methods, resuming after interruptions, and the web app. They replace the slow simulations with stand-ins so they run quickly. They run automatically on Windows and Linux with every change; a few need optional extra software and are skipped without it.
 
 RapidWing has clear limits. It only searches the range of designs a person sets up, the simulations have known weaknesses, and any design it suggests still needs a more detailed check and, eventually, testing on the real car. It doesn't replace engineering judgement. It points the team's limited supercomputer time and attention at the designs most worth building.
