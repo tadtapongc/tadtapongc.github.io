@@ -67,7 +67,7 @@ I built **RapidFOAM** to automate that setup without hiding what the simulation 
 - **Tested like real software.** The project has 720 automated tests for the Python code and 129 for the browser front end. They include architecture checks that keep case generation separate from result measurement, golden snapshots that catch unexpected changes in generated simulation files, and event-loop stall checks for the web server. Tests run automatically on Windows and Linux with every change. The project is past 360 commits; v1.8.0 is the latest release.
 
 <figure class="project-figure">
-  <a href="../images/rapidfoam-case-setup.png" target="_blank" rel="noopener"><img src="../images/rapidfoam-case-setup.png" alt="RapidFOAM Studio Case Setup tab with a 3D DrivAer car inside the virtual wind tunnel alongside fidelity preset cards" width="1920" height="1080" loading="lazy" decoding="async"></a>
+  <a href="../images/rapidfoam-case-setup.png" target="_blank" rel="noopener"><img src="../images/rapidfoam-case-setup.png" alt="RapidFOAM Studio Case Setup tab with a 3D Formula Student EV race car inside the virtual wind tunnel alongside fidelity preset cards" width="1920" height="1080" loading="lazy" decoding="async"></a>
   <figcaption>Case setup in RapidFOAM Studio: live 3D STL viewer with wind-tunnel bounds and fidelity presets (click any image to view full 1080p).</figcaption>
 </figure>
 
